@@ -17,6 +17,10 @@ let code = github ? null : localStorage.getItem(codeKey);
 if (github) {
     field('github-token-label').hidden = field('github-token').hidden = false;
     field('remember-login-label').hidden = false;
+    const keyLink = field('create-github-token');
+    const params = new URLSearchParams({ name: 'Vattenvakt Mälaren iPhone', target_name: deployment.repository.split('/')[0], issues: 'write' });
+    keyLink.href = 'https://github.com/settings/personal-access-tokens/new?' + params;
+    keyLink.hidden = false;
     field('github-token').required = true;
 }
 

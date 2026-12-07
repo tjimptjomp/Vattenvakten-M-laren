@@ -12,9 +12,15 @@ export async function githubIssue(repository, issue, { token, body } = {}) {
         body: body === undefined ? undefined : JSON.stringify({ body }),
     });
     if (!response.ok) {
-        const message = response.status === 401 || response.status === 403 ?
-            'GitHub nekade åtkomst. Kontrollera att nyckeln har tillgång till repot och Issues.' :
-            'GitHub kunde inte läsa eller spara bevakningen (' + response.status + ').';
+        let message = 'GitHub kunde inte läsa eller spara bevakningen (HTTP ' + response.status + ').';
+        if (response.status === 401) {
+            message = 'GitHub godkände inte nyckeln (401). Logga in i Vattenvakt med en giltig GitHub-nyckel.';
+        } else if (response.status === 429 || (response.status === 403 &&
+            (response.headers.get('x-ratelimit-remaining') === '0' || response.headers.has('retry-after')))) {
+            message = 'GitHub har tillfälligt begränsat antalet anrop. Försök igen senare.';
+        } else if (response.status === 403 && body !== undefined) {
+            message = 'GitHub nekade sparandet (403). Kontrollera att nyckeln har Issues: Read and write för ' + repository + '.';
+        }
         throw Object.assign(new Error(message), { status: response.status });
     }
     return (await response.json()).body;
