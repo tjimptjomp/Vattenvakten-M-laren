@@ -1,0 +1,7 @@
+{
+  "repository": "DITT-KONTO/vattenvakt",
+  "origin": "https://DITT-KONTO.github.io",
+  "configIssue": 1,
+  "stateIssue": 2,
+  "vapidKey": "DIN-PUBLIKA-VAPID-NYCKEL"
+}

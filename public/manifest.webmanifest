@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Vattenvakt",
+  "short_name": "Vattenvakt",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0d2028",
+  "background_color": "#0b151e",
+  "icons": [
+    { "src": "./icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2028">
+  <title>Vattenvakt</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js?v=chart-extrema"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="./icon.png" alt="" width="50" height="50">
+      <div><h1>Vattenvakt</h1><p>Mälaren</p></div>
+      <button id="refresh" class="icon" aria-label="Uppdatera mätvärdet" hidden>↻</button>
+    </header>
+    <form id="login" class="card">
+      <label for="key">Åtkomstkod</label>
+      <input id="key" type="password" required autocapitalize="off" autocomplete="current-password">
+      <label id="github-token-label" for="github-token" hidden>GitHub-nyckel för Vattenvakts repo</label>
+      <input id="github-token" type="password" hidden autocapitalize="off" autocomplete="off">
+      <label id="remember-login-label" hidden><input id="remember-login" type="checkbox"> Kom ihåg nycklarna på den här enheten</label>
+      <button class="primary">Öppna Vattenvakt</button>
+    </form>
+    <section id="watch" hidden>
+      <section class="card level">
+        <p>Senaste vattenstånd</p>
+        <div class="level-value"><output id="level">–</output> <span>cm</span></div>
+        <div class="split"><span id="delta">Vattenstånd i RH 2000</span><time id="measured"></time></div>
+      </section>
+      <section class="card graph">
+        <div class="split"><h2 id="period-title">Senaste dygnet</h2><span>cm</span></div>
+        <canvas id="chart" aria-label="Historik för vattenståndet" role="img"></canvas>
+        <div class="periods" aria-label="Välj period">
+          <button type="button" data-days="1" aria-pressed="true">Dygn</button>
+          <button type="button" data-days="7" aria-pressed="false">Vecka</button>
+          <button type="button" data-days="30" aria-pressed="false">Månad</button>
+        </div>
+      </section>
+      <form id="limit-form" class="card settings">
+        <label for="limit">Larmgräns</label>
+        <div class="limit"><input id="limit" inputmode="decimal" required value="20" aria-label="Larmgräns i centimeter"><span>cm</span><button>Spara</button></div>
+        <p id="watch-status"></p>
+        <p id="data-status" hidden></p>
+        <button id="reset" type="button" class="primary">Nollställ här</button>
+      </form>
+      <section class="card push">
+        <h2>Larm på låsskärmen</h2>
+        <p id="push-status"></p>
+        <div class="buttons"><button id="subscribe">Aktivera notiser</button><button id="test" hidden>Skicka testnotis</button></div>
+      </section>
+      <footer><a href="https://www.smhi.se/vader/observationer/observationer/station/20389">Data från SMHI</a><button id="logout">Logga ut</button></footer>
+    </section>
+    <p id="feedback" role="status" hidden></p>
+  </main>
+</body>
+</html>
